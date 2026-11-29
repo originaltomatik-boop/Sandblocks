@@ -1,4 +1,3 @@
-
 name: Build
 on: [push, workflow_dispatch]
 jobs:
@@ -10,6 +9,7 @@ jobs:
         with: { node-version: 20 }
       - run: npm i --no-audit --no-fund electron@33 @electron/packager
       - run: npx @electron/packager . Sandblocks --platform=win32 --arch=x64 --icon=icon.ico --out=dist --overwrite --ignore="^/(\.github|android|www|capacitor.config.json)"
+        shell: bash
       - uses: actions/upload-artifact@v4
         with: { name: Sandblocks-Windows, path: dist/Sandblocks-win32-x64 }
   android:
